@@ -1,0 +1,3 @@
+python-dotenv>=1.0.1
+# openai>=1.40.0  # Descomenta si vas a usar la API de OpenAI
+jupyter>=1.0.0
