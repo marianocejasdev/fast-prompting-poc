@@ -32,20 +32,16 @@ def _mock_llm_response(prompt: str, kind: str) -> str:
     if kind == "text":
         if is_fast:
             return (
-                "- Implementé una landing SPA con semántica accesible.
-"
-                "- Mejoré la performance (LCP -30%) usando imágenes WebP y fuentes WOFF2.
-"
-                "- Documenté componentes (BEM/SCSS) y pruebas básicas."
-            )
+    """- Implementé una landing SPA con semántica accesible.
+- Mejoré la performance (LCP -30%) usando imágenes WebP y fuentes WOFF2.
+- Documenté componentes (BEM/SCSS) y pruebas básicas."""
+)
         else:
-            return (
-                "- Desarrollé páginas web con HTML, CSS y JavaScript.
-"
-                "- Realicé optimizaciones ligeras de assets e imágenes.
-"
-                "- Colaboré con el equipo para cumplir objetivos."
-            )
+           return (
+    """- Desarrollé páginas web con HTML, CSS y JavaScript.
+- Realicé optimizaciones ligeras de assets e imágenes.
+- Colaboré con el equipo para cumplir objetivos."""
+)
     # kind == "image"
     if is_fast:
         return (

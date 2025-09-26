@@ -1,83 +1,102 @@
-# Fast Prompting en Acción: Desentrañando la Magia — POC
+# IA: Entretejiendo Imaginación y Algoritmos — Fast Prompting en Acción
 
 **Autor:** Mariano Cejas  
 **Curso/Comisión:** Inteligencia Artificial: Generación de Prompts (Diplomatura) — Comisión 86185  
-**Proyecto general:** Asistente de Prompts Personalizados  
-**Entrega:** Segunda Entrega — POC con Jupyter Notebook  
-**Fecha:** 2025-09-09
+**Entrega:** Proyecto Final  
 
 ---
 
-## Introducción
-Este repositorio contiene la **Prueba de Concepto (POC)** para la Segunda Entrega. Se aplican técnicas de **Fast Prompting** y se comparan resultados entre un **prompt BASE (zero-shot)** y un **prompt FAST**; además se incluye un **ejemplo de One-shot Prompting**. Los casos cubren **texto→texto** (optimización breve de CV/correo) y **texto→imagen** (banner/ilustración minimalista coherente con el texto).
+## 📌 Resumen
+Este proyecto aborda la dificultad que tienen muchos usuarios para generar prompts efectivos que produzcan resultados útiles y consistentes.  
+La propuesta combina **texto–texto** (optimización de CV y redacción breve) y **texto–imagen** (generación de banners visuales) utilizando técnicas de **Fast Prompting**.  
 
-## Problema
-Los usuarios suelen escribir prompts poco claros que generan resultados mediocres, más tiempo de retrabajo y menor calidad, tanto en texto como en imagen.
+Se desarrolló una **prueba de concepto (POC)** en Jupyter Notebook que compara prompts BASE vs FAST e incluye un ejemplo adicional de **One-shot Prompting**. El objetivo es demostrar cómo las técnicas de ingeniería de prompts mejoran la eficacia, reducen la latencia y permiten obtener resultados de mayor calidad.
 
-## Propuesta de solución
-Un asistente con **plantillas y variables** (objetivo, audiencia, tono, formato, restricciones) que produzca salidas consistentes en texto e imagen y reduzca costos/latencia aplicando **Fast Prompting**.
+---
 
-## Viabilidad
-- **Técnica:** Python + Jupyter Notebook.
-- **Económica:** el repo corre por defecto en **MOCK_MODE=True** (sin API), por lo que no genera costos.
-- **Temporal:** alcance acotado; se implementa en menos de una semana.
+## 🎯 Introducción
+### Problema
+Generar prompts claros y efectivos suele ser un desafío: las salidas de los modelos tienden a ser genéricas, poco concisas y costosas en términos de tokens y tiempo. Esto impacta negativamente en la productividad y en la calidad final, tanto en texto como en imágenes.
 
-## Objetivos
-- Demostrar comprensión de **Fast Prompting** (Zero, One y Few-shot/FAST).
-- Experimentar con configuraciones y medir impacto (tokens/latencia/calidad).
-- Presentar una demo reproducible en Jupyter.
-- Analizar mejoras respecto a la Preentrega 1.
+### Relevancia
+Optimizar los prompts es crucial para reducir costos, aumentar la claridad de las respuestas y lograr resultados listos para usar en contextos profesionales (por ejemplo, un CV o un banner de LinkedIn).
 
-## Metodología
-1. Definir una plantilla **BASE** (clara pero más verbosa) y una **FAST** (compacta, con variables y restricciones duras).
-2. Probar en dos casos: **texto→texto** y **texto→imagen**.
-3. Medir tokens aproximados, latencia y revisar calidad de la salida.
+---
 
-## Herramientas y tecnologías
-- **Python 3.10+**, **Jupyter Notebook**.
-- (Opcional) SDK de OpenAI / herramienta externa para imágenes (Nightcafe), si se desea salir del modo MOCK.
-- **MOCK_MODE=True** por defecto en `src/utils.py` para ejecutar sin clave de API.
+## 💡 Propuesta de solución
+Diseñar plantillas de prompts optimizadas que incorporen:  
+- Variables (objetivo, audiencia, tono, formato, restricciones).  
+- Ejemplos (One-shot) para estandarizar estilo.  
+- Restricciones duras que guíen al modelo hacia salidas más útiles.  
 
-## Implementación
-Ver `notebooks/fast_prompting_poc.ipynb`:
-- Celda de **Setup** que prepara rutas e importa utilidades.
-- Cargas de plantillas desde `prompts/`.
-- Funciones `call_text_model` y `call_image_model` que devuelven resultados simulados.
-- Comparativa **BASE vs FAST** y ejemplo **One-shot**.
+La solución se implementa en un **notebook Jupyter** donde se comparan resultados BASE vs FAST, mostrando métricas de tokens, latencia y outputs.
 
-## Costos y optimización
-- Plantillas compactas, límites de longitud, y posibilidad de cache si se conectara a una API.
-- En modo MOCK no hay costo de consultas.
+---
 
-## Cómo ejecutar (WSL2 / Linux / Mac)
-```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install --upgrade pip
-pip install -r requirements.txt
-pip install ipykernel
-python -m ipykernel install --user --name=fast-prompting-poc
-jupyter notebook notebooks/fast_prompting_poc.ipynb
-# En el navegador: Kernel → Change Kernel → fast-prompting-poc
-```
+## ✅ Justificación de viabilidad
+- **Técnica:** el proyecto se desarrolla en Python y Jupyter Notebook, con `MOCK_MODE` para simular salidas.  
+- **Económica:** no requiere llamadas a la API (0 costo). Si se quisiera usar en un entorno real, basta con desactivar `MOCK_MODE` y configurar la clave de OpenAI o usar una herramienta de imagen gratuita (ej. Nightcafe).  
+- **Temporal:** el alcance es acotado y factible de realizar en una semana.
 
-## Estructura
-```
-.
-├─ README.md
-├─ requirements.txt
-├─ LICENSE
-├─ .gitignore
-├─ prompts/
-│  ├─ base_text_prompt.md
-│  ├─ fast_text_prompt.md
-│  ├─ base_image_prompt.md
-│  └─ fast_image_prompt.md
-├─ src/
-│  └─ utils.py
-└─ notebooks/
-   └─ fast_prompting_poc.ipynb
-```
+---
 
-## Licencia
-MIT
+## 🎯 Objetivos
+- Comprender y aplicar técnicas de **Fast Prompting** (Zero-shot, One-shot, Few-shot).  
+- Comparar resultados en texto e imagen, midiendo tokens y latencia.  
+- Presentar un prototipo claro y reproducible.  
+- Reflexionar sobre ventajas y limitaciones de la técnica.
+
+---
+
+## 🛠️ Metodología
+1. Definir prompts BASE (zero-shot) y FAST (optimizados).  
+2. Implementar pruebas en dos escenarios: **texto–texto** y **texto–imagen**.  
+3. Añadir un ejemplo de **One-shot** para reforzar el formato esperado.  
+4. Comparar resultados (outputs + métricas).  
+5. Documentar hallazgos en la notebook.  
+
+---
+
+## ⚙️ Herramientas y tecnologías
+- **Python 3.10+**  
+- **Jupyter Notebook**  
+- **Fast Prompting (Zero-shot, One-shot, Few-shot/FAST)**  
+- **Nightcafe** (para generar imagen gratuita con el prompt definido, sin necesidad de API)  
+- **MOCK_MODE=True** → simula resultados en entorno local sin costo  
+
+---
+
+## 💻 Implementación
+La implementación se encuentra en `notebooks/fast_prompting_poc.ipynb`.  
+Casos incluidos:  
+- **Caso A (Texto→Texto):** comparación de CV base vs fast.  
+- **Caso B (Texto→Imagen):** comparación de prompt base vs fast para un banner minimalista.  
+- **Caso C (One-shot):** reescritura de CV siguiendo un ejemplo guía.
+
+En cada caso se muestran métricas de tokens, latencia y resultados.
+
+Además, se incluye el prompt utilizado en **Nightcafe** para la generación de la imagen final, junto con la imagen en `outputs/banner_resultado.png`.
+
+---
+
+## 📊 Resultados
+- **Texto→Texto:** el prompt FAST produce bullets más concisos, con métricas y formato profesional, mientras que el BASE genera descripciones genéricas.  
+- **Texto→Imagen:** el FAST delimita estilo y restricciones visuales, evitando errores comunes como texto incrustado en la imagen.  
+- **One-shot:** permite estandarizar el estilo con un solo ejemplo, mejorando consistencia.
+
+En general, **Fast Prompting reduce retrabajo, mejora claridad y baja la latencia**.
+
+---
+
+## 📝 Conclusiones
+- Los objetivos se cumplieron: se mostró una POC clara y funcional.  
+- Fast Prompting demuestra ser más eficaz y eficiente que los prompts base.  
+- El uso de MOCK_MODE permitió probar la lógica sin costo, y se dejó lista la configuración para migrar a un entorno real con APIs.  
+- Se comprobó que la técnica es factible y de gran valor en aplicaciones prácticas como CVs y material gráfico.  
+
+---
+
+## 📚 Referencias
+- [Documentación de OpenAI](https://platform.openai.com/docs/)  
+- [Nightcafe Studio](https://creator.nightcafe.studio/)  
+- Material pregrabado del curso: *Diplomatura en IA — Generación de Prompts*.  
